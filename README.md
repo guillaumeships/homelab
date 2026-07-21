@@ -4,6 +4,8 @@ Infrastructure complète montée et maintenue en autonomie sur hyperviseur bare-
 
 Ce lab n'est pas un tutoriel suivi ligne par ligne : chaque brique a été construite, cassée, débuggée et documentée. L'objectif est de savoir **refaire sans tuto, expliquer simplement, et appliquer en situation réelle**.
 
+**Projet clos et archivé** (juillet 2026) — ce README reflète l'état final du lab, conservé comme documentation de référence.
+
 ---
 
 ## Architecture
@@ -60,7 +62,20 @@ Poste séparé, hors infrastructure : `acer-lab` (Debian 13 durci) — bac à sa
 
 **Virtualisation & continuité**
 - Gestion de VMs sous Proxmox (snapshots, cycle casse/restaure)
-- Migration d'infrastructure entre hôtes par backup/restore (`vzdump` / `qmrestore`)
+- Migration complète du lab d'un hôte à un autre : `vzdump` puis `qmrestore`
+- Transfert par `rsync --partial` sous `tmux` pour survivre aux coupures de session
+- Snapshot systématique avant toute opération à risque
+
+---
+
+## Incidents résolus en autonomie
+
+- **GPO sans effet** — l'objet ordinateur se trouvait dans le conteneur `Computers` par défaut au lieu de l'OU liée. Déplacement de l'objet puis `gpupdate /force`.
+- **Accès refusé inattendu** — le compte AD était désactivé. Distinction authentification / autorisation clarifiée.
+- **VM restaurée non démarrable** — lecteur CD pointant une ISO absente du nouvel hôte. Périphérique détaché.
+- **Installeur Debian bloqué** — volumes LVM résiduels. `vgremove -f` en console de secours puis effacement des signatures de disque.
+- **Mot de passe administrateur du domaine perdu** — réinitialisation via WinRE. Leçon appliquée : accès physique + disque non chiffré équivaut à une compromission totale.
+- **GLPI en échec sur Debian 13** — incompatibilité de version PHP. Reconstruction sur Debian 12.
 
 ---
 
@@ -83,4 +98,6 @@ Ce dépôt ne contient **aucun secret réel** : mots de passe, clés et tokens s
 
 ---
 
-*Lab en évolution continue. Prochaines étapes : versioning complet, conteneurisation (Docker), automatisation (Ansible), puis cloud (Azure / AWS + Terraform).*
+## Statut
+
+Projet terminé en juillet 2026. Repo conservé comme documentation de référence.
