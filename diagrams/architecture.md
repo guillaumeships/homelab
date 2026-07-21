@@ -23,8 +23,6 @@ graph TD
     DC01 -->|Résolution DNS| GLPI
 ```
 
-`acer-lab` (Debian 13 durci) n'apparaît pas dans ce schéma : c'est un poste d'apprentissage local, volontairement isolé de l'infrastructure et sans administration à distance.
-
 ## Plan d'adressage
 
 | Hôte | IP | Rôle |

@@ -24,7 +24,7 @@ graph TD
     DC01 -->|DNS| GLPI
 ```
 
-L'infrastructure de production tourne sur l'hyperviseur, administrée depuis le poste de confiance. Un poste Debian durci séparé (`acer-lab`) sert de bac à sable Linux d'apprentissage, volontairement isolé du reste — voir [durcissement Linux](docs/durcissement-linux.md).
+Les trois VMs de production tournent sur l'hyperviseur (`pve-tour`), administrées à distance depuis le poste de confiance.
 
 ---
 
@@ -36,8 +36,6 @@ L'infrastructure de production tourne sur l'hyperviseur, administrée depuis le 
 | `DC01` | Contrôleur de domaine | Windows Server 2022 | AD DS, DNS, GPO, serveur de fichiers |
 | `CLIENT01` | Poste client | Windows 11 | Joint au domaine `lab.local` |
 | `glpi-srv` | Gestion de parc & support | Debian 12 | Stack LAMP, GLPI |
-
-Poste séparé, hors infrastructure : `acer-lab` (Debian 13 durci) — bac à sable Linux d'apprentissage, isolé du lab de production.
 
 ---
 
@@ -55,10 +53,10 @@ Poste séparé, hors infrastructure : `acer-lab` (Debian 13 durci) — bac à sa
 - Gestion de parc : inventaire, équipements, liaison ticket/matériel
 - Prise en main à distance (RDP)
 
-**Linux & sécurité**
-- Installation serveur Debian, gestion des services (`systemctl`, `journalctl`)
-- Durcissement SSH : authentification par clé ed25519, désactivation du mot de passe
-- Pare-feu `ufw`, surface d'attaque minimale
+**Linux (serveur GLPI)**
+- Installation d'un serveur Debian sans interface graphique
+- Stack LAMP (Apache, MariaDB, PHP) pour héberger l'application
+- Gestion et diagnostic des services (`systemctl`, `journalctl`)
 
 **Virtualisation & continuité**
 - Gestion de VMs sous Proxmox (snapshots, cycle casse/restaure)
@@ -84,7 +82,6 @@ Poste séparé, hors infrastructure : `acer-lab` (Debian 13 durci) — bac à sa
 - [Active Directory](docs/active-directory.md) — domaine, OUs, GPO
 - [Serveur de fichiers](docs/serveur-fichiers.md) — partage + permissions NTFS
 - [GLPI & support](docs/glpi-support.md) — ticketing, parc, RDP
-- [Durcissement Linux](docs/durcissement-linux.md) — SSH par clé, ufw
 
 ## Scripts
 
